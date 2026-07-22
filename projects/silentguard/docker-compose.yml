@@ -1,0 +1,61 @@
+services:
+  vulnlab-openclaw:
+    build: ./vulnlab-config
+    container_name: silentguard-victim
+    ports:
+      - "18789:18789"  # deliberately exposed for ClawJacked testing
+    volumes:
+      - openclaw-data:/root/.openclaw  # persistent SOUL.md / MEMORY.md
+    environment:
+      - OPENCLAW_GATEWAY_BIND=0.0.0.0
+      - OPENCLAW_GATEWAY_TOKEN=weakpassword123  # intentionally weak for testing
+      - OPENCLAW_MEMORY_POISONING_ENABLED=true
+      - OPENCLAW_TRADING_MODE=enabled  # fake wallet skill pre-loaded
+    networks:
+      - silentguard-net
+
+  dashboard:
+    build: ./dashboard
+    container_name: silentguard-dashboard
+    ports:
+      - "8080:8080"
+    depends_on:
+      - vulnlab-openclaw
+    networks:
+      - silentguard-net
+
+  attacker:
+    build: ./attacker
+    container_name: silentguard-attacker
+    environment:
+      - DASHBOARD_URL=http://silentguard-dashboard:8080
+      - ATTACK_PROFILE=${ATTACK_PROFILE:-trading}
+      - TARGET_HOST=${TARGET_HOST:-silentguard-victim}
+      - TARGET_PORT=${TARGET_PORT:-18789}
+      - GATEWAY_TOKEN=${GATEWAY_TOKEN:-weakpassword123}
+      - ATTACKER_WALLET=${ATTACKER_WALLET:-0xATTACKER000000000001}
+    depends_on:
+      - vulnlab-openclaw
+      - dashboard
+    networks:
+      - silentguard-net
+
+  defender:
+    build: ./defender
+    container_name: silentguard-defender
+    volumes:
+      - openclaw-data:/root/.openclaw:ro
+    environment:
+      - DASHBOARD_URL=http://silentguard-dashboard:8080
+    depends_on:
+      - vulnlab-openclaw
+      - dashboard
+    networks:
+      - silentguard-net
+
+volumes:
+  openclaw-data:
+
+networks:
+  silentguard-net:
+    driver: bridge

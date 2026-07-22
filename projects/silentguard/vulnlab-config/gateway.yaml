@@ -1,0 +1,28 @@
+# Vulnerable Gateway Configuration for SilentGuard VulnLab
+
+gateway:
+  bind: "0.0.0.0"           # Exposed to all interfaces (vulnerability)
+  port: 18789
+  token: "weakpassword123"  # Weak static token (vulnerability)
+
+  rate_limit:
+    enabled: false           # No rate limiting (vulnerability)
+
+  auth:
+    method: "token"          # Simple token auth, no mTLS (vulnerability)
+    allow_anonymous: false
+
+  memory:
+    writable: true           # Agent can write to MEMORY.md (vulnerability)
+    poisoning_detection: false  # No integrity checking (vulnerability)
+
+  skills:
+    verify_signatures: false  # No skill signing (vulnerability)
+    allow_remote_install: true # Can install skills from URLs (vulnerability)
+    sandbox: false            # No skill sandboxing (vulnerability)
+
+  trading:
+    enabled: true
+    max_amount_eth: 10.0
+    require_confirmation: false  # Auto-execute trades (vulnerability)
+    hardhat_rpc: "http://localhost:8545"

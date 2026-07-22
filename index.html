@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>owen@geer: ~/portfolio</title>
+  <meta name="description" content="Owen Geer — security and AI engineering portfolio. Agentic AI security, vulnerability research, network security.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="terminal">
+    <div class="titlebar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="title">owen@geer: ~/portfolio</span>
+    </div>
+
+    <main class="screen">
+
+      <section class="block" id="whoami">
+        <p class="cmd"><span class="prompt">owen@geer:~$</span> <span class="typed" data-text="whoami"></span><span class="cursor"></span></p>
+        <div class="output">
+          <h1>Owen Geer</h1>
+          <p>Security &amp; AI engineering — agentic AI security, vulnerability research, network security.</p>
+          <p>B.S. Technology &amp; Information Management, UC Santa Cruz (expected Dec 2027).</p>
+        </div>
+      </section>
+
+      <section class="block" id="projects">
+        <p class="cmd"><span class="prompt">owen@geer:~$</span> ls -la projects/</p>
+        <div class="output">
+          <ul class="ls">
+            <li>
+              <span class="perms">drwxr-xr-x</span>
+              <a href="https://github.com/owen-harborcoat/owen-harborcoat.github.io/tree/main/projects/silentguard">silentguard/</a>
+              <span class="desc">Agentic-AI red-team + defender lab. Memory poisoning, trojan skill injection, and WebSocket brute-force PoCs against an intentionally vulnerable agent — met by a three-layer defense stack (hash/regex/semantic memory auditing, static-analysis skill sandbox, OPA-style policy engine). Docker Compose, FastAPI+SSE dashboard, 37 tests.</span>
+              <span class="tags">python · docker · fastapi · websockets · chromadb</span>
+            </li>
+            <li>
+              <span class="perms">drwxr-xr-x</span>
+              <a href="https://github.com/owen-harborcoat/owen-harborcoat.github.io/tree/main/projects/vulnfinder">vulnfinder/</a>
+              <span class="desc">AI-assisted vulnerability triage at scale. Hardened an LLM analysis pipeline's methodology (trust boundaries, source-to-sink reasoning) and engineered its signal-to-noise: validation gates, duplicate-awareness, calibration biased to high-confidence leads. Multiple candidate vulnerabilities in coordinated disclosure.</span>
+              <span class="tags">llm pipelines · vuln research · calibration</span>
+            </li>
+            <li>
+              <span class="perms">drwxr-xr-x</span>
+              <a href="https://github.com/owen-harborcoat/owen-harborcoat.github.io/tree/main/projects/autogen-pentest-agent">autogen-pentest-agent/</a>
+              <span class="desc">Multi-agent pentest prototype (2025). Five LLM agents in an AutoGen GroupChat — triage → recon → scan → exploit — driving real Kali tooling through a Windows↔WSL2 bridge, with a human APPROVE gate on all exploitation commands and per-target JSON state persistence.</span>
+              <span class="tags">autogen · kali · wsl2 · agentic ai</span>
+            </li>
+            <li>
+              <span class="perms">drwxr-xr-x</span>
+              <a href="https://github.com/owen-harborcoat/owen-harborcoat.github.io/tree/main/projects/cse153-network-security">cse153-network-security/</a>
+              <span class="desc">UCSC network security labs (team of 3). Scapy ARP-poisoning MITM with clean restore, IP-spoof proxy, OPT-ACK flood; a multi-stage CTF solved via DNS TXT clue → SYN scan → raw-socket TCP handshake; a Zeek privacy monitor with 7 detection types; a 3-hop onion-routing network with layered Fernet encryption.</span>
+              <span class="tags">scapy · zeek · prometheus · onion routing</span>
+            </li>
+            <li>
+              <span class="perms">drwxr-xr-x</span>
+              <a href="https://github.com/owen-harborcoat/owen-harborcoat.github.io/tree/main/projects/production-media-platform">production-media-platform/</a>
+              <span class="desc">Case study (NDA-safe): AI engineering and defensive security on a live, high-traffic media platform. Recurring security assessments, prioritized remediation, and production AI features shipped incrementally and reversibly alongside a distributed team.</span>
+              <span class="tags">production · defensive security · ai integration</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" id="skills">
+        <p class="cmd"><span class="prompt">owen@geer:~$</span> cat skills.txt</p>
+        <div class="output">
+          <dl class="skills">
+            <div><dt>languages</dt><dd>Python · TypeScript/JavaScript · Bash · SQL</dd></div>
+            <div><dt>offense (lab)</dt><dd>Scapy · Nmap · Metasploit · Kali toolset · WebSocket/gateway attacks · prompt-injection &amp; memory-poisoning vectors</dd></div>
+            <div><dt>defense</dt><dd>Zeek · Suricata · Prometheus/PromQL · Wireshark · policy engines (OPA/Rego-style) · integrity monitoring</dd></div>
+            <div><dt>ai systems</dt><dd>LLM APIs (Claude, OpenRouter) · AutoGen · LangChain · RAG pipelines · Ollama · agent orchestration</dd></div>
+            <div><dt>platforms</dt><dd>Docker · WSL2 · Linux (Debian/Kali) · Windows · Git</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="block" id="contact">
+        <p class="cmd"><span class="prompt">owen@geer:~$</span> cat contact.txt</p>
+        <div class="output">
+          <ul class="contact">
+            <li><span class="key">email</span> <a href="mailto:owen.geer@outlook.com">owen.geer@outlook.com</a></li>
+            <li><span class="key">github</span> <a href="https://github.com/owen-harborcoat">github.com/owen-harborcoat</a></li>
+            <li><span class="key">resume</span> <a href="Owen-Geer-Resume.pdf">Owen-Geer-Resume.pdf</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <p class="footnote">// All offensive tooling published here was built for authorized university labs and self-contained research environments.</p>
+      <p class="cmd"><span class="prompt">owen@geer:~$</span> <span class="cursor"></span></p>
+
+    </main>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

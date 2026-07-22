@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "silentguard"
+version = "0.1.0"
+description = "White-hat red-team + defender framework for OpenClaw agentic systems"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "SilentGuard Team" }]
+
+dependencies = [
+    "click>=8.1",
+    "docker>=7.0",
+    "pyyaml>=6.0",
+    "rich>=13.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "websockets>=12.0",
+    "httpx>=0.27",
+    "chromadb>=0.4",
+    "opa-python-client>=1.3",
+    "pydantic>=2.6",
+    "jinja2>=3.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "ruff>=0.3",
+]
+
+[project.scripts]
+silentguard = "silentguard.cli:main"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

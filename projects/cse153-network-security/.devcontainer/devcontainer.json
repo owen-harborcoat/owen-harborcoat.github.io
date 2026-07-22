@@ -1,0 +1,19 @@
+{
+    "name": "Network Security Lab",
+    "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bullseye",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter",
+                "ms-python.vscode-pylance"
+            ]
+        }
+    },
+    "postCreateCommand": "sudo apt-get update && sudo apt-get install -y tcpdump && pip install scapy netifaces dpkt && sudo setcap cap_net_raw,cap_net_admin=eip $(readlink -f $(which python3))",
+    "runArgs": [
+        "--cap-add=NET_ADMIN",
+        "--cap-add=NET_RAW"
+    ],
+    "remoteUser": "vscode"
+}
