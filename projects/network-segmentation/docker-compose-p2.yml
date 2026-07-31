@@ -1,0 +1,47 @@
+# Problem 2: Network segmentation with frontend/backend tiers
+# - nginx: frontend only (public edge, must NOT touch data tier)
+# - storefront: bridges frontend and backend (the only path between tiers)
+# - postgres: backend only (no public exposure, no edge access)
+# - redis:    backend only (no public exposure, no edge access)
+
+services:
+  nginx:
+    image: tylermunger/tim175:hw1-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - storefront
+    networks:
+      - frontend
+
+  storefront:
+    image: tylermunger/tim175:hw1-storefront
+    ports:
+      - "5000:5000"     # kept for direct dev access; can be removed in prod
+    environment:
+      DATABASE_URL: postgresql://app:app@postgres/storefront
+      REDIS_URL: redis://redis/0
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - frontend
+      - backend
+
+  postgres:
+    image: tylermunger/tim175:hw1-postgres-storefront
+    ports:
+      - "5432:5432"     # kept here for Problem 2; removed in Problem 4.3
+    networks:
+      - backend
+
+  redis:
+    image: tylermunger/tim175:hw1-redis
+    ports:
+      - "6379:6379"     # kept here for Problem 2; removed in Problem 4.3
+    networks:
+      - backend
+
+networks:
+  frontend:
+  backend:

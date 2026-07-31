@@ -1,0 +1,50 @@
+# Problem 3 + Problem 4.3: Finer-grained segmentation, no lateral path between data services
+# - nginx:      edge      (public-facing only)
+# - storefront: edge, db-net, cache-net (the ONLY service that can reach data services)
+# - postgres:   db-net    (cannot see redis, cannot see nginx)
+# - redis:      cache-net (cannot see postgres, cannot see nginx)
+#
+# Problem 4.3 changes: removed host port mappings for postgres (5432) and redis (6379)
+# so they are not reachable from any process on the host machine.
+
+services:
+  nginx:
+    image: tylermunger/tim175:hw1-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - storefront
+    networks:
+      - edge
+
+  storefront:
+    image: tylermunger/tim175:hw1-storefront
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: postgresql://app:app@postgres/storefront
+      REDIS_URL: redis://redis/0
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - edge
+      - db-net
+      - cache-net
+
+  postgres:
+    image: tylermunger/tim175:hw1-postgres-storefront
+    # No host port mapping (Problem 4.3): only reachable from db-net peers.
+    networks:
+      - db-net
+
+  redis:
+    image: tylermunger/tim175:hw1-redis
+    # No host port mapping (Problem 4.3): only reachable from cache-net peers.
+    networks:
+      - cache-net
+
+networks:
+  edge:
+  db-net:
+  cache-net:
