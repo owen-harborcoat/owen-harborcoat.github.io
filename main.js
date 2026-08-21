@@ -1,12 +1,26 @@
 // Terminal typing effect for the whoami command.
 // Types the command character by character, then reveals the output blocks
 // with a staggered fade so the page reads like a session being replayed.
+// Users who prefer reduced motion get the full content immediately, and
+// with JavaScript disabled nothing is ever hidden (all hiding is done here,
+// never in CSS), so the page stays readable in every case.
 
 (function () {
   "use strict";
 
   var typed = document.querySelector(".typed");
   var text = typed ? typed.getAttribute("data-text") : "";
+
+  var reduceMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion) {
+    // No typewriter, no stagger: show the command and all blocks at once.
+    if (typed) typed.textContent = text;
+    return;
+  }
+
   var i = 0;
 
   function type() {
