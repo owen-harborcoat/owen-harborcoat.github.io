@@ -27,8 +27,7 @@ out automatically — every draft waits for a human to read, tweak, and approve,
 then exports cleanly into a scheduling tool. The result is a credible, on-brand
 presence that takes minutes a day to oversee instead of hours to produce.
 
-*(The bundled demo is voiced as "Harborcoat Technologies," a fictional cybersecurity
-consultancy, to show the brand-voice control in action.)*
+*(The bundled demo uses a fictional brand voice, to show the brand-voice control in action.)*
 
 ## Architecture
 

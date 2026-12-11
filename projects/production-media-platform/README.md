@@ -1,43 +1,33 @@
-# AI, Security, and Reliability Contributions to a Media Platform
+# Media Platform (NDA)
 
-## Summary
+Software Engineering Intern, Aug 2025 - Present, remote.
 
-I contribute as an AI Engineering Intern to a team developing a media streaming and archival platform. My verified released-code work includes AI-assisted search improvements, transcript-derived summary work, defensive security remediation, data reliability, test portability, and automated review and release verification.
+The platform is named only as Media Platform (NDA). Private architecture and internal security write-ups stay off this page. The work is on a team. These are the pieces I shipped.
 
-The work is collaborative. I describe specific contributions rather than claiming sole ownership of the platform, its original AI prototype, its operations, or its outcomes. I do not claim audience size, uptime, user impact, relevance gains, latency gains, or independently verified production deployment.
+## AI search and summaries
 
-## Released-code contributions
+Built an offline relevance gate for AI video search (TypeScript): 250 real queries and 23,883 graded relevance judgments across 2,229 videos, with a 10,000-resample paired bootstrap PASS/HOLD verdict that gates ranking changes.
 
-### AI-assisted discovery and transcript summaries
+Built an Ollama episode-summary pipeline (Drizzle, Postgres) and a summary-file import endpoint. Fixed iOS HLS black-video playback and live no-DVR player behavior (Shaka Player).
 
-I implemented released search improvements that included direct catalog matching, result-ranking behavior, user-facing search changes, and focused regression coverage. I also contributed to transcript assembly, summary generation, summary import targeting, and reliability-oriented video matching.
+Added video comments, grouped admin reports, and a CI check that fails closed before review and release.
 
-The objective was to make AI-adjacent behavior useful and testable inside a product rather than treat it as an isolated demo. The reviewed evidence does not support a claim that I created the complete AI system, operated the external ingestion pipeline, or produced a measured improvement in engagement or relevance.
+## Security hardening
 
-### Defensive security and data reliability
+24 security-hardening commits in the SvelteKit and Postgres app:
 
-I contributed defensive remediation across selected authorization and data-handling boundaries, output hygiene, input handling, dependency maintenance, and regression tests. I also contributed scoped data-matching and summary-persistence reliability work.
+- constant-time HMAC compares
+- a pinned JWT algorithm
+- API-token default-deny
+- ban and soft-delete enforcement
+- HTML-sink escaping
+- actor-scoped payment idempotency
+- a JWT secret strength floor
+- rate-limit ordering
+- dependency-advisory bumps
 
-This page intentionally omits private findings, exploit mechanisms, operator data, and internal security details. It does not claim a comprehensive audit, incident reduction, or quantified risk outcome.
+The same fail-closed CI check runs before review and release.
 
-### Delivery, testing, and player reliability
+## Scope
 
-My released work also includes player-runtime changes with focused tests, Windows-sensitive test portability, review-workflow fixes, and fail-closed review and release verification.
-
-Automated verification supports delivery discipline but does not guarantee that every release is defect-free. No current CI run, deployment record, or production-monitoring result is asserted here.
-
-## Release boundary
-
-At the reviewed point, the relevant source changes were included in a tagged main-branch release. That proves release-branch inclusion. It is not independent confirmation that a feature is currently deployed, available to users, producing a business result, or meeting a performance target.
-
-Related work that remains outside this released-main narrative includes a completed feature-line transcript-pane direction and several open player, clipping, and benchmark changes.
-
-## What this demonstrates
-
-- Product-minded AI engineering tied to testable application behavior
-- TypeScript search, ranking, summary, and data-reliability work
-- Defensive security remediation with careful disclosure boundaries
-- Player and test portability improvements
-- Release-aware collaboration and calibrated technical communication
-
-This is an NDA-safe, high-level case study. It omits private architecture, infrastructure vendors, internal permissions, security findings, test fixtures, user data, operator workflows, forge identifiers, and deployment topology.
+109 commits from May to Dec 2026 in a codebase of about 6,700 commits.

@@ -1,10 +1,10 @@
 # Applying AI to Vulnerability Triage
 
-An AI-engineering and security-research case study focused on evidence quality, calibration, and responsible operation.
+Assisted development of a vulnerability-triage tool with collaborator Sneh Bavara.
 
 ## Summary
 
-I improved and operationalized a collaborator-built vulnerability-research workflow. My contribution was not the base tool and is not a claim of confirmed vulnerability discovery. I focused on the surrounding methodology that determines whether automated analysis is useful: explicit source-to-sink reasoning, evidence capture, duplicate checks, adversarial validation, and disciplined false-positive filtering.
+I extended the triage tool with duplicate checks and stricter false-positive filtering. No vulnerabilities found. The surrounding work is source-to-sink reasoning, evidence capture, and false-positive filtering so a reviewer can see why a candidate was dropped.
 
 ## The problem
 
@@ -31,7 +31,7 @@ The AI helps allocate expert attention. It does not replace final security judgm
 
 ## Honest outcome
 
-The work produced a calibrated operating process and documented both candidate hypotheses and clean outcomes. No CVE, bounty, maintainer acceptance, confirmed finding, or live disclosure status is claimed here.
+The work produced a calibrated operating process and documented both candidate hypotheses and clean outcomes. No vulnerabilities found.
 
 Specific targets, vulnerability mechanisms, reproduction steps, raw proof material, and disclosure correspondence are intentionally withheld.
 

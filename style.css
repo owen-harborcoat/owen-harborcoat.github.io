@@ -156,6 +156,11 @@ a:focus-visible {
   gap: 12px;
 }
 
+.cards.lead {
+  grid-template-columns: 1fr;
+  margin-bottom: 6px;
+}
+
 .card {
   border: 1px solid var(--border);
   border-radius: 6px;
