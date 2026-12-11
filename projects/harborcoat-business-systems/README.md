@@ -2,49 +2,31 @@
 
 ## Role
 
-**Inside Sales Lead | Business Systems & Technical Operations**
+**Business Systems Engineer, Lead Developer (Internal Tooling)**, Jun 2024 - Present, remote.
 
-I lead inside sales while owning the technical administration and integration of Harborcoat's internal sales, accounting, and workplace systems. My work spans enterprise migration, web engineering, internal tools, data quality, access and vendor coordination, and governed automation.
+The role includes part-time sales and account work (inside sales for the Mountain West) and administration of the CRM, accounting, and workspace tools.
 
-This public case study is intentionally sanitized. It does not include customer, contact, campaign, partner, financial, credential, or proprietary operating data.
+This page is sanitized. It does not include customer, contact, campaign, partner, financial, credential, or operating records.
 
-## The systems layer
+## Company website
 
-The work connects three related surfaces:
+Next.js 16, React 19, Tailwind 4, Netlify: 27 pages, 12 API route handlers, and 2 Netlify Functions for webinar and workshop registration, plus newsletter email flows on Resend.
 
-1. A Salesforce-to-ConnectWise PSA migration and its QuickBooks Online integration controls.
-2. A public Next.js and Netlify website for service education, resources, forms, and inbound requests.
-3. A separately packaged internal operations Hub for evidence-backed research, workflow state, draft review, and human follow-up.
+Security headers on the site: HSTS preload, a strict CSP with frame-ancestors none, X-Frame-Options DENY, nosniff, Referrer-Policy, and Permissions-Policy. The password-gated team area uses HMAC-SHA-256 signed session cookies. Forms use honeypot spam traps.
 
-Each surface has a clear source-of-truth and authority boundary. The public site cannot depend on private operating records. The Hub is not the CRM. AI drafting cannot send a message. Future CRM writes remain gated behind identity reconciliation, explicit logging, and reviewed canaries.
+Wrote 151 of 168 commits on main from Feb to Dec 2026.
 
-## Public website engineering
+## Internal Hub
 
-The public application includes structured content, responsive and accessibility-oriented UI, forms, attribution, event-registration support, machine-readable discovery surfaces, and deployment-aware security and cache controls.
+The Hub is for public-sector RFP triage and sales outreach (Next.js, Netlify Blobs): 16 pages, 7 route handlers, 7 server-action files, with Resend and Calendly integrations. Exa enrichment and LLM outreach drafts must pass a schema check and cite evidence IDs. Drafts are for human review only. Nothing is sent or written to the CRM automatically.
 
-Forms are treated as the beginning of a reviewable process rather than a promise of automatic action. The implementation validates input, handles failure explicitly, captures controlled context, and preserves human ownership of high-intent requests.
+## CRM migration
 
-## Internal Hub engineering
-
-The Hub organizes reviewed facts, source provenance, freshness, workflow signals, interactions, reusable target lists, campaign eligibility, and draft state. Its controls include:
-
-- Human approval and manual-send behavior
-- Suppression and do-not-contact checks
-- Customer-safe evidence selection
-- Structured model-output validation and deterministic fallback
-- Merge-preserving updates so background refreshes do not erase human triage
-- Stable identifiers, append-oriented interactions, and optimistic concurrency
-- Match-before-create and command-ledger requirements for any future CRM integration
-
-The Hub neither auto-sends outreach nor performs automatic CRM writes.
+Read-only Python tooling snapshots 7 CRM endpoint areas for the Salesforce to ConnectWise PSA migration, which is complete (about 270 companies, 340 contacts). Detail is in [crm-psa-migration](../crm-psa-migration/README.md).
 
 ## What this demonstrates
 
-- Technical ownership across sales, accounting, and workplace systems
-- Next.js/TypeScript web and internal-tool engineering
-- Migration, reconciliation, and integration control design
-- Human-in-the-loop AI and workflow automation
-- Evidence provenance, freshness, suppression, and state reliability
-- Inside-sales operations connected to accountable technical systems
-
-Git and source evidence support the implementation and control design. This page does not claim current deployment, adoption, conversion, message delivery, CRM writes, pipeline, revenue, uptime, or other production metrics.
+- Internal tooling across the public site and the sales Hub
+- Human review before any outreach draft is used
+- CRM migration and accounting reconciliation
+- Signed sessions and security headers
